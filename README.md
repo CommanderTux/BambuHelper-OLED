@@ -2,7 +2,7 @@
 
 ![BambuHelper-OLED running on a 3D-printed terminal case](img/sh1106_128x64_oled.jpg)
 
-A fork of [BambuHelper](https://github.com/Keralots/BambuHelper) that turns an **ESP32-C3 SuperMini + SSD1306 128×64 monochrome OLED** into a tiny, always-on Bambu Lab print monitor.
+A fork of [alejandrosnz/BambuHelper-OLED](https://github.com/alejandrosnz/BambuHelper-OLED)—itself a fork of [Keralots/BambuHelper](https://github.com/Keralots/BambuHelper)—adapted for an **ESP32-C3 SuperMini + SSD1306 128×64 monochrome OLED**.
 
 - Real-time printer status over LAN MQTT or Bambu Cloud
 - Purpose-built mono UI: idle clock, printing, pause, done, error, offline
@@ -23,7 +23,7 @@ This fork replaces that layer rather than keeping it alongside the mono one: the
 | `include/mono_weather_icons.h` | 30×30 weather bitmaps |
 | `platformio.ini` (`ssd1306_esp32c3`) | Dedicated PlatformIO environment (`BOARD_IS_MONO`) |
 
-**Original repository:** [github.com/Keralots/BambuHelper](https://github.com/Keralots/BambuHelper)
+**Direct parent:** [alejandrosnz/BambuHelper-OLED](https://github.com/alejandrosnz/BambuHelper-OLED) · **Upstream ancestor:** [Keralots/BambuHelper](https://github.com/Keralots/BambuHelper)
 
 This fork tracks upstream **v3.9.0**, with the display layer reduced to the mono path; the fork's own releases start at **v3.9.1**. For the full upstream feature set and cloud/security notes, see the original repository.
 
@@ -204,7 +204,7 @@ TFT-only sections (Display, After print, Colors, Hardware, Power) are hidden aut
 
 ## Credits
 
-- Original project: [Keralots/BambuHelper](https://github.com/Keralots/BambuHelper) and its contributors.
+- Upstream ancestor: [Keralots/BambuHelper](https://github.com/Keralots/BambuHelper) and its contributors.
 - Mono UI style inspired by the ESP-Spotify-OLED reference.
 - Display drivers: [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library) and [Adafruit SSD1306](https://github.com/adafruit/Adafruit_SSD1306).
 - Case: [MakerWorld model](https://makerworld.com/en/models/3424957-terminal-case-for-ssd1106-1-3-oled-and-esp32#profileId-3903569).
