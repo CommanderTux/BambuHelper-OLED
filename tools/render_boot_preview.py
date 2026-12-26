@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pixel preview of the SH1106 splash + boot/setup card (128x64).
+"""Pixel preview of the SSD1306 splash + boot/setup card (128x64).
 
 Replays the draw calls of the brand splash in monoDisplayInit() and of
 renderBootScreen() in src/mono_display.cpp with the real Adafruit glcdfont and
@@ -197,7 +197,7 @@ def default_scenes() -> list[Scene]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Render the SH1106 splash + boot card to a PNG sheet.")
+        description="Render the SSD1306 splash + boot card to a PNG sheet.")
     ap.add_argument("--no-splash", action="store_true",
                     help="drop the splash panel")
     ap.add_argument("--scale", type=int, default=5, help="pixels per OLED px")

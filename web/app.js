@@ -1403,7 +1403,7 @@ function toggleSetting(key, on, label){
 }
 
 /* ============ Mono OLED board: hide non-mono settings ============
-   The sh1106_esp32c3 board (SH1106 128x64) only uses Printer connection, the Mono
+   The ssd1306_esp32c3 board (SSD1306 128x64) only uses Printer connection, the Mono
    OLED card, Clock timezone/format, WiFi & System and Diagnostics. Everything
    else is TFT-era markup that is hidden here, never rendered by this build. */
 function isMonoBoard(){

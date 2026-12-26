@@ -12,12 +12,12 @@ named file under firmware/<version>/.
 
 Usage:
     python tools/release.py
-    python tools/release.py --skip-build     # reuse .pio/build/sh1106_esp32c3
+    python tools/release.py --skip-build     # reuse .pio/build/ssd1306_esp32c3
 
 Then publish it:
 
     gh release create v3.9.1 \
-        firmware/v3.9.1/BambuHelper-OLED-sh1106_esp32c3-v3.9.1-ota.bin \
+        firmware/v3.9.1/BambuHelper-OLED-ssd1306_esp32c3-v3.9.1-ota.bin \
         --title "BambuHelper-OLED v3.9.1" --notes "..."
 
 The version is read from FW_VERSION in include/config.h, so bump it there
@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_H = ROOT / "include" / "config.h"
 PARTITIONS = ROOT / "partitions_4mb.csv"
-ENV = "sh1106_esp32c3"
+ENV = "ssd1306_esp32c3"
 ASSET_PREFIX = "BambuHelper-OLED"
 
 

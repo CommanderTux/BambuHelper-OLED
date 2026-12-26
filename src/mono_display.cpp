@@ -1,4 +1,4 @@
-// BambuHelper-OLED: SH1106 128x64 over I2C with Adafruit GFX/SH110X.
+// BambuHelper-OLED: SSD1306 128x64 over I2C with Adafruit GFX.
 // Style copied from the ESP-Spotify-OLED reference repo.
 #ifdef BOARD_IS_MONO
 
@@ -13,7 +13,7 @@
 #include <WiFi.h>
 #include <Wire.h>
 #include <Adafruit_GFX.h>
-#include <Adafruit_SH110X.h>
+#include <Adafruit_SSD1306.h>
 #include <Fonts/FreeMonoBold9pt7b.h>
 #include <time.h>
 
@@ -74,11 +74,17 @@ static const int BOOT_LIST_STEP = 9;     // 8 px cell + 1 px of air
 static const int BOOT_LIST_MAX_Y = 51;   // second printer row still ends at 57
 static const int BOOT_COLS = 21;         // default font: 6 px in 128 px
 
-static Adafruit_SH1106G oled(OLED_WIDTH, OLED_HEIGHT, &Wire, OLED_RESET);
+static Adafruit_SSD1306 oled(OLED_WIDTH, OLED_HEIGHT, &Wire, OLED_RESET);
 
 static bool s_enabled = true;
 static bool s_booted = false;
-static uint8_t s_appliedContrast = 255;  // last value sent via setContrast()
+static uint8_t s_appliedContrast = 255;  // last value sent to the SSD1306
+
+static void monoSetContrast(uint8_t contrast) {
+  // SSD1306 has no setContrast() wrapper; send the contrast command and value.
+  oled.ssd1306_command(SSD1306_SETCONTRAST);
+  oled.ssd1306_command(contrast);
+}
 static unsigned long s_bootHoldUntilMs = 0;  // boot screen hold window
 static unsigned long s_lastBootDrawMs = 0;   // throttle for live boot repaints
 static void renderBootScreen();
@@ -177,10 +183,10 @@ void monoDrawProgressBar(int y, int percent, bool blinkOn) {
   if (percent < 0) percent = 0;
   if (percent > 100) percent = 100;
   // Same bar as Spotify: drawRect + fillRect with map().
-  oled.drawRect(0, y, 128, BAR_H, SH110X_WHITE);
+  oled.drawRect(0, y, 128, BAR_H, SSD1306_WHITE);
   int fill = map(percent, 0, 100, 0, 126);
   if (blinkOn) fill = 0;  // pause blink: hide the fill every other frame
-  oled.fillRect(0, y, fill, BAR_H, SH110X_WHITE);
+  oled.fillRect(0, y, fill, BAR_H, SSD1306_WHITE);
 }
 
 void monoDrawStatusIcon(int x, int y, MonoScreen s) {
@@ -188,28 +194,28 @@ void monoDrawStatusIcon(int x, int y, MonoScreen s) {
     case MONO_SCR_PRINTING:
     case MONO_SCR_PREPARE:
       // "Play" triangle.
-      oled.fillTriangle(x, y, x, y + 7, x + 6, y + 3, SH110X_WHITE);
+      oled.fillTriangle(x, y, x, y + 7, x + 6, y + 3, SSD1306_WHITE);
       break;
     case MONO_SCR_PAUSE:
       // Two vertical pause bars.
-      oled.fillRect(x, y, 2, 8, SH110X_WHITE);
-      oled.fillRect(x + 4, y, 2, 8, SH110X_WHITE);
+      oled.fillRect(x, y, 2, 8, SSD1306_WHITE);
+      oled.fillRect(x + 4, y, 2, 8, SSD1306_WHITE);
       break;
     case MONO_SCR_FAILED:
       // Warning triangle + "!" from primitives (no glyphs).
-      oled.drawTriangle(x + 3, y, x, y + 7, x + 7, y + 7, SH110X_WHITE);
-      oled.drawFastVLine(x + 3, y + 2, 3, SH110X_WHITE);
-      oled.drawPixel(x + 3, y + 6, SH110X_WHITE);
+      oled.drawTriangle(x + 3, y, x, y + 7, x + 7, y + 7, SSD1306_WHITE);
+      oled.drawFastVLine(x + 3, y + 2, 3, SSD1306_WHITE);
+      oled.drawPixel(x + 3, y + 6, SSD1306_WHITE);
       break;
     case MONO_SCR_FINISH:
       // Check mark, two lines (single weight, inside the 8x8 box).
-      oled.drawLine(x, y + 4, x + 3, y + 7, SH110X_WHITE);
-      oled.drawLine(x + 3, y + 7, x + 8, y, SH110X_WHITE);
+      oled.drawLine(x, y + 4, x + 3, y + 7, SSD1306_WHITE);
+      oled.drawLine(x + 3, y + 7, x + 8, y, SSD1306_WHITE);
       break;
     case MONO_SCR_OFFLINE:
       // Disconnected "X".
-      oled.drawLine(x, y, x + 7, y + 7, SH110X_WHITE);
-      oled.drawLine(x + 7, y, x, y + 7, SH110X_WHITE);
+      oled.drawLine(x, y, x + 7, y + 7, SSD1306_WHITE);
+      oled.drawLine(x + 7, y, x, y + 7, SSD1306_WHITE);
       break;
     case MONO_SCR_IDLE:
     default:
@@ -357,11 +363,11 @@ static const unsigned char BED_BMP[] PROGMEM = {
 #define TEMP_ICON_H 9
 
 static void drawNozzleIcon(int x, int y) {
-  oled.drawBitmap(x, y, NZL_BMP, TEMP_ICON_W, TEMP_ICON_H, SH110X_WHITE);
+  oled.drawBitmap(x, y, NZL_BMP, TEMP_ICON_W, TEMP_ICON_H, SSD1306_WHITE);
 }
 
 static void drawBedIcon(int x, int y) {
-  oled.drawBitmap(x, y, BED_BMP, TEMP_ICON_W, TEMP_ICON_H, SH110X_WHITE);
+  oled.drawBitmap(x, y, BED_BMP, TEMP_ICON_W, TEMP_ICON_H, SSD1306_WHITE);
 }
 
 // Temps row: [nozzle icon] 215/220  [bed icon] 60/60, default font.
@@ -436,7 +442,7 @@ static const char *ordinalSuffix(int day) {
 }
 
 // Date line above the idle clock. Same eight formats the Clock section offers;
-// the SH1106 has no colour or size choice, so the two long month formats drop to
+// the SSD1306 has no colour or size choice, so the two long month formats drop to
 // size 1 to fit and the rest use size 2.
 static void fmtClockDate(char *dst, size_t n) {
   if (!dst || n == 0) return;
@@ -704,7 +710,7 @@ static void renderFinish(const BambuState &st) {
   const int boxW = (int)w + 20;
   const int boxX = (128 - boxW) / 2;
   const int boxY = 32;
-  oled.drawRect(boxX, boxY, boxW, boxH, SH110X_WHITE);
+  oled.drawRect(boxX, boxY, boxW, boxH, SSD1306_WHITE);
   oled.setCursor((128 - (int)w) / 2, boxY + 13);
   oled.print("DONE!");
   oled.setFont();
@@ -819,12 +825,12 @@ static void renderIdle(const BambuState &st) {
       // status icon at x=116, so the whole block shifts 4 px left.
       int tx = (n >= 3) ? 56 : 60;
       oled.drawBitmap(23, wxIconY, monoWeatherIcon(have ? w.icon : ""),
-                      MONO_WX_ICON_W, MONO_WX_ICON_H, SH110X_WHITE);
+                      MONO_WX_ICON_W, MONO_WX_ICON_H, SSD1306_WHITE);
       oled.setTextSize(2);
       oled.setCursor(tx, wxTempY);
       oled.print(tmp);
       oled.drawBitmap(tx + 2 + n * 12, wxTempY, monoDegreeBmp(), 8, 10,
-                      SH110X_WHITE);
+                      SSD1306_WHITE);
       oled.setCursor(tx + 2 + 9 + n * 12, wxTempY);
       oled.print(monoSettings.weatherFahrenheit ? "F" : "C");
     }
@@ -873,14 +879,14 @@ static void renderIdle(const BambuState &st) {
     // nothing: clock + weather use the full width
   } else if (!isWiFiConnected() || isAPMode()) {
     oled.drawTriangle(iconX + 3, iconY, iconX, iconY + 7, iconX + 7, iconY + 7,
-                      SH110X_WHITE);
-    oled.drawFastVLine(iconX + 3, iconY + 2, 3, SH110X_WHITE);
-    oled.drawPixel(iconX + 3, iconY + 6, SH110X_WHITE);
+                      SSD1306_WHITE);
+    oled.drawFastVLine(iconX + 3, iconY + 2, 3, SSD1306_WHITE);
+    oled.drawPixel(iconX + 3, iconY + 6, SSD1306_WHITE);
   } else if (!monoPrinterLive(st)) {
-    oled.drawLine(iconX, iconY, iconX + 7, iconY + 7, SH110X_WHITE);
-    oled.drawLine(iconX + 7, iconY, iconX, iconY + 7, SH110X_WHITE);
+    oled.drawLine(iconX, iconY, iconX + 7, iconY + 7, SSD1306_WHITE);
+    oled.drawLine(iconX + 7, iconY, iconX, iconY + 7, SSD1306_WHITE);
   } else {
-    oled.drawCircle(iconX + 4, iconY + 4, 3, SH110X_WHITE);
+    oled.drawCircle(iconX + 4, iconY + 4, 3, SSD1306_WHITE);
   }
   oled.display();
 }
@@ -1308,9 +1314,9 @@ void monoDisplayInit() {
   Wire.begin(OLED_SDA, OLED_SCL);
   Wire.setClock(400000);  // 400 kHz: the ~10 fps marquee needs it
   delay(250);
-  oled.begin(OLED_I2C_ADDR, true);
-  oled.setTextColor(SH110X_WHITE);
-  oled.setContrast(monoSettings.oledContrast);
+  oled.begin(SSD1306_SWITCHCAPVCC, OLED_I2C_ADDR, true);
+  oled.setTextColor(SSD1306_WHITE);
+  monoSetContrast(monoSettings.oledContrast);
   s_appliedContrast = monoSettings.oledContrast;
   oled.setTextWrap(false);  // title wrap is manual; nothing else overflows
   s_booted = true;
@@ -1392,7 +1398,7 @@ static void renderBootScreen() {
   const char *brand = "BambuHelper-OLED";
   oled.setCursor((OLED_WIDTH - (int)strlen(brand) * 6) / 2, BOOT_BRAND_Y);
   oled.print(brand);
-  oled.drawFastHLine(0, BOOT_RULE_Y, OLED_WIDTH, SH110X_WHITE);
+  oled.drawFastHLine(0, BOOT_RULE_Y, OLED_WIDTH, SSD1306_WHITE);
   bool ap = isAPMode();
   String ssid = ap ? getAPSSID() : WiFi.SSID();
   if (ssid.length() == 0) ssid = "--";
@@ -1485,7 +1491,7 @@ void monoDisplayTick() {
   // setting moves (slider saves instantly, this picks it up next loop).
   if (s_appliedContrast != monoSettings.oledContrast) {
     s_appliedContrast = monoSettings.oledContrast;
-    oled.setContrast(s_appliedContrast);
+    monoSetContrast(s_appliedContrast);
   }
 #if MONO_MOCK
   BambuState mock;

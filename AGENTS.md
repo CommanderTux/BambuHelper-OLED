@@ -6,15 +6,15 @@ changes what the OLED draws.
 
 ## What this repo is
 
-Firmware for an **ESP32-C3 SuperMini + SH1106 128x64 monochrome OLED over I2C**.
+Firmware for an **ESP32-C3 SuperMini + SSD1306 128x64 monochrome OLED over I2C**.
 It reads a Bambu Lab printer over LAN MQTT or Bambu Cloud, renders the state on
 the panel, serves a configuration portal and supports OTA updates.
 
-- Single PlatformIO environment: `sh1106_esp32c3` (`pio run` is enough).
+- Single PlatformIO environment: `ssd1306_esp32c3` (`pio run` is enough).
 - The colour-display layer (LovyanGFX gauges, cards, edge glow) is **not
   compiled** into this build. `src/display_mono.cpp` implements the small slice
   of that API the core still calls. Do not "fix" mono behaviour there.
-- The real renderer is `src/mono_display.cpp` (Adafruit_SH1106G + Adafruit GFX).
+- The real renderer is `src/mono_display.cpp` (Adafruit_SSD1306 + Adafruit GFX).
 
 ## Non-negotiable rules
 
@@ -43,7 +43,7 @@ pio run                         # build the default env
 pio run -t upload               # USB flash
 pio run -t monitor              # serial console, 115200 baud
 python tools/release.py         # package the OTA asset for the current version
-python tools/release.py --skip-build   # reuse .pio/build/sh1106_esp32c3
+python tools/release.py --skip-build   # reuse .pio/build/ssd1306_esp32c3
 ```
 
 If `pio` is not on `PATH` (common on this Windows machine):
@@ -84,7 +84,7 @@ This is the only way to see the real panel without a printer.
 | Path | What lives there |
 |---|---|
 | `src/main.cpp` | Setup/loop, WiFi, MQTT, web server, splash/state transitions |
-| `src/mono_display.cpp` | **All SH1106 rendering**, screen selection, change detection, mock mode |
+| `src/mono_display.cpp` | **All SSD1306 rendering**, screen selection, change detection, mock mode |
 | `src/mono_display.h` | Renderer API + tunable `MONO_*` constants |
 | `src/display_mono.cpp` | No-op shim for the colour-display API on mono builds |
 | `src/mono_weather.cpp` / `.h` | OpenWeatherMap fetch/cache, demo icon |
@@ -167,7 +167,7 @@ path for any new setting.
 - Text goes through `monoCleanJobName()` / `wrapJobName2Lines()`; the GFX fonts
   have no accents, so transliteration is deliberate.
 
-### OLED metrics (SH1106 128x64)
+### OLED metrics (SSD1306 128x64)
 
 - Origin top-left. `oled.setCursor(x, y)` puts **y at the top of the text cell**,
   not the baseline.
@@ -341,7 +341,7 @@ The panel is tiny and the user has a clear mental picture of it. Do not guess.
   only builds and packages (`pio run` + `tools/release.py --skip-build`).
 - Releases run through `.github/workflows/release.yml` (or the local flow in the
   README): bump `FW_VERSION`, build, package, tag `vX.Y.Z`, upload
-  `BambuHelper-OLED-sh1106_esp32c3-vX.Y.Z-ota.bin`.
+  `BambuHelper-OLED-ssd1306_esp32c3-vX.Y.Z-ota.bin`.
 - Asset naming is load-bearing: the portal's online updater only accepts
   `BambuHelper-OLED-<board>-<version>-ota.bin`.
 

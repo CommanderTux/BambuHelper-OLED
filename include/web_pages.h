@@ -678,7 +678,7 @@ R"rawliteral(
       <input type="range" id="mno_cont" min="20" max="255" step="1" value="%MONO_CONT%"
              oninput="document.getElementById('mno_contVal').textContent=this.value"
              onchange="toggleSetting('mno_cont',this.value,'OLED contrast')">
-      <div class="hint">SH1106 contrast, 255 is brightest (default). Applies instantly, no reboot.</div>
+      <div class="hint">SSD1306 contrast, 255 is brightest (default). Applies instantly, no reboot.</div>
     </div>
   </div>
 
@@ -840,7 +840,7 @@ R"rawliteral(
           <option value="6" %DATEFMT6%>DD MMM (31 Dec)</option>
           <option value="7" %DATEFMT7%>MMM DDth (Dec 31st)</option>
         </select>
-        <div class="hint">Drawn at the top of the clock screen in the same font and size as the weather temperature; the two long month formats drop to half size to fit, the year-less ones stay full size. The SH1106 has no colour choice.</div>
+        <div class="hint">Drawn at the top of the clock screen in the same font and size as the weather temperature; the two long month formats drop to half size to fit, the year-less ones stay full size. The SSD1306 has no colour choice.</div>
       </div>
       <label class="check-row">
         <input type="checkbox" id="clk_hidedate" value="1" %CLK_HIDEDATE% onchange="toggleSetting('clkhd',this.checked)">

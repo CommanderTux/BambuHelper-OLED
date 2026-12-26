@@ -375,7 +375,7 @@ struct TasmotaSettings {
   bool    autoOffCancelOnDoor; // cancel this auto-off cycle if door opens while waiting
 };
 
-// Mono OLED (SH1106 128x64) display options. Factory defaults follow the
+// Mono OLED (SSD1306 128x64) display options. Factory defaults follow the
 // tuned mono layout: done-time temps, idle status icon and HOT warning off;
 // the time/ETA alternation, layer line, bar, idle clock and splash on.
 // Stored as individual NVS bools like the rest of DisplaySettings.
@@ -394,10 +394,10 @@ struct MonoDisplaySettings {
   char weatherKey[65];    // OpenWeatherMap API key (32 hex chars)
   char weatherQuery[64];  // location query, e.g. "Madrid,ES" (no spaces)
   bool weatherFahrenheit; // show the weather temperature in °F (API stays metric)
-  uint8_t oledContrast;   // SH1106 contrast 0-255 (255 = max, the driver default)
+  uint8_t oledContrast;   // SSD1306 contrast 0-255 (255 = max, the driver default)
 };
 
-// SH1106 contrast floor: below ~20 the panel is effectively all-black, and a
+// SSD1306 contrast floor: below ~20 the panel is effectively all-black, and a
 // 0-contrast value persists in NVS (invisible screen until the web UI is
 // opened blindly). Both save paths clamp with this.
 #define MONO_OLED_CONTRAST_MIN 20

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared layer for the SH1106 pixel previews (standard library only).
+"""Shared layer for the SSD1306 pixel previews (standard library only).
 
 `render_idle_preview.py` (idle clock) and `render_status_preview.py`
 (printing/pause/done) both replay firmware draw calls against a 128x64 canvas

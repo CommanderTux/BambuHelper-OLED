@@ -1,7 +1,7 @@
 // ===========================================================================
 //  display_mono.cpp - colour-display API for the mono build
 // ---------------------------------------------------------------------------
-//  The SH1106 renderer lives in mono_display.cpp. The colour display layer
+//  The SSD1306 renderer lives in mono_display.cpp. The colour display layer
 //  (LovyanGFX draw graph, gauges, cards, clocks, edge glow) is not compiled
 //  into the mono env, so this file provides the small slice of that API the
 //  core still calls: screen state, brightness bookkeeping and no-op hooks.
@@ -27,7 +27,7 @@ void setScreenState(ScreenState state) { currentScreen = state; }
 ScreenState getScreenState() { return currentScreen; }
 
 // --- Brightness / night mode ----------------------------------------------
-// The SH1106 has no backlight; contrast is handled in mono_display.cpp. The
+// The SSD1306 has no backlight; contrast is handled in mono_display.cpp. The
 // night window still gates the status LED, so isNightModeActive() keeps the
 // same wall-clock logic as the colour display layer.
 void setBacklight(uint8_t) {}

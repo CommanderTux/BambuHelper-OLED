@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pixel preview of the SH1106 idle/clock screen (128x64).
+"""Pixel preview of the SSD1306 idle/clock screen (128x64).
 
 Replays the draw calls of renderIdle() in src/mono_display.cpp using the real
 Adafruit glcdfont, the real 30x30 bitmaps from include/mono_weather_icons.h and
@@ -408,7 +408,7 @@ def default_scenes(date_fmt: int, day: Date, status: str,
 # --- Main --------------------------------------------------------------------
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Render the SH1106 idle screen to a captioned PNG sheet.")
+        description="Render the SSD1306 idle screen to a captioned PNG sheet.")
     ap.add_argument("--date-format", type=int, choices=range(8), default=0,
                     help="0=DD.MM.YYYY 1=DD-MM-YYYY 2=MM/DD/YYYY 3=YYYY-MM-DD "
                          "4=DD MMM YYYY 5=MMM DD, YYYY 6=DD MMM 7=MMM DDth "

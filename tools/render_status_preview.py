@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pixel preview of the SH1106 printing (incl. pause) and done screens (128x64).
+"""Pixel preview of the SSD1306 printing (incl. pause) and done screens (128x64).
 
 Replays the draw calls of renderPrinting() and renderFinish() in
 src/mono_display.cpp with the real FreeMonoBold9pt7b + glcdfont and the real
@@ -609,7 +609,7 @@ def run_sheet(kind: str, scenes: list, out: Path, font: bytes, gfx: GfxFont,
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Render the SH1106 printing/done/failed screens to captioned PNGs.")
+        description="Render the SSD1306 printing/done/failed screens to captioned PNGs.")
     ap.add_argument("--screen", choices=("printing", "done", "failed", "all"),
                     default="all", help="which screen(s) to render (default all)")
     ap.add_argument("--matrix", action="store_true",

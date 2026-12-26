@@ -1,4 +1,4 @@
-// Mono weather: OpenWeatherMap fetch + cache for the SH1106 idle clock.
+// Mono weather: OpenWeatherMap fetch + cache for the SSD1306 idle clock.
 // Mirrors the ESP-Spotify-OLED reference (getWeatherData/GET_Request) with
 // ArduinoJson v7, which this firmware already links.
 #ifdef BOARD_IS_MONO

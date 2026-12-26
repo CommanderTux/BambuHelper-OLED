@@ -1,8 +1,8 @@
-// BambuHelper-OLED: display layer for the SH1106 128x64 over I2C.
+// BambuHelper-OLED: display layer for the SSD1306 128x64 over I2C.
 // Style copied from ESP-Spotify-OLED:
-// Adafruit_SH1106G, FreeMonoBold9pt7b for the title, default font for the
+// Adafruit_SSD1306, FreeMonoBold9pt7b for the title, default font for the
 // rest, bar via drawRect+fillRect, hand-drawn bitmap icons, transliterated names.
-// Only exists with BOARD_IS_MONO (sh1106_esp32c3 env).
+// Only exists with BOARD_IS_MONO (ssd1306_esp32c3 env).
 //
 // Data model (plan step 1): there is NO dedicated PrinterState struct.
 // BambuState (include/bambu_state.h) already carries every requested field
@@ -34,7 +34,7 @@
 // showTimeAlt, showTempsDone, showClockIdle, showStatusIdle (X/circle on the
 // clock), showHotIdle, showSplash (boot screen held ~3 s; off = straight to
 // clock unless WiFi failed), weatherEnabled + weatherKey/weatherQuery (idle
-// clock icon + temp), oledContrast (SH1106 hardware contrast 0-255, instant).
+// clock icon + temp), oledContrast (SSD1306 hardware contrast 0-255, instant).
 #pragma once
 
 #include <Arduino.h>

@@ -1,4 +1,4 @@
-// Mono weather: OpenWeatherMap polling for the SH1106 idle clock.
+// Mono weather: OpenWeatherMap polling for the SSD1306 idle clock.
 // Same provider and icons as the ESP-Spotify-OLED reference repo, same NTP
 // clock as the rest of the firmware (no ezTime). Only compiled on
 // BOARD_IS_MONO; other boards only carry the settings fields.

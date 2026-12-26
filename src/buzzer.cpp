@@ -14,17 +14,24 @@ void sanitizeBuzzerPin() {
     return;
   }
 
-  // ESP32-C3 SuperMini reserved pins: GPIO2 is a strapping pin, 8/9 carry the
-  // OLED I2C bus, 11-17 are the SPI flash, 18/19 are USB CDC and 20/21 are
-  // UART0. Driving any of them from the tone output can break boot, the
-  // display bus or the serial console. A stale NVS value from another board
-  // can still land here, so this is not just a UI-level check.
+  // ESP32-C3 SuperMini reserved pins: GPIO2 is a strapping pin, 11-17 are the
+  // SPI flash, 18/19 are USB CDC and 20/21 are UART0. Driving any of them
+  // from the tone output can break boot or the serial console. A stale NVS
+  // value from another board can still land here, so this is not just a
+  // UI-level check.
   const uint8_t p = buzzerSettings.pin;
-  if (p == 2 || p == 8 || p == 9 || (p >= 11 && p <= 21)) {
+  if (p == 2 || (p >= 11 && p <= 21)) {
     Serial.printf("Buzzer: pin %d reserved on the C3, disabling\n", p);
     buzzerSettings.pin = 0;
     return;
   }
+#if defined(OLED_SDA) && defined(OLED_SCL)
+  if (p == OLED_SDA || p == OLED_SCL) {
+    Serial.printf("Buzzer: pin %d conflicts with OLED I2C, disabling\n", p);
+    buzzerSettings.pin = 0;
+    return;
+  }
+#endif
 #if defined(BACKLIGHT_PIN) && BACKLIGHT_PIN >= 0
   if (p == BACKLIGHT_PIN) {
     Serial.printf("Buzzer: pin %d conflicts with backlight, disabling\n", p);
